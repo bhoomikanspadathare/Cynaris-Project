@@ -1,0 +1,158 @@
+/* CYNARIS — Semantic Tokens (Week 3) */
+
+:root {
+  /* ============ SPACING ============ */
+  --cyn-space-0:  0;
+  --cyn-space-1:  4px;
+  --cyn-space-2:  8px;
+  --cyn-space-3:  12px;
+  --cyn-space-4:  16px;
+  --cyn-space-5:  20px;
+  --cyn-space-6:  24px;
+  --cyn-space-8:  32px;
+  --cyn-space-10: 40px;
+  --cyn-space-12: 48px;
+  --cyn-space-16: 64px;
+  --cyn-space-20: 80px;
+  --cyn-space-24: 96px;
+
+  --cyn-space-inline-xs: var(--cyn-space-1);
+  --cyn-space-inline-sm: var(--cyn-space-2);
+  --cyn-space-inline-md: var(--cyn-space-3);
+  --cyn-space-inline-lg: var(--cyn-space-4);
+  --cyn-space-stack-xs:  var(--cyn-space-1);
+  --cyn-space-stack-sm:  var(--cyn-space-2);
+  --cyn-space-stack-md:  var(--cyn-space-4);
+  --cyn-space-stack-lg:  var(--cyn-space-6);
+  --cyn-space-stack-xl:  var(--cyn-space-10);
+  --cyn-space-section:   var(--cyn-space-16);
+
+  /* ============ SEMANTIC COLOR ============ */
+  --cyn-surface-default: var(--cyn-color-neutral-0);
+  --cyn-surface-subtle:  var(--cyn-color-neutral-50);
+  --cyn-surface-muted:   var(--cyn-color-neutral-100);
+  --cyn-surface-raised:  var(--cyn-color-neutral-0);
+  --cyn-surface-sunken:  var(--cyn-color-neutral-100);
+  --cyn-surface-inverse: var(--cyn-color-neutral-900);
+
+  --cyn-text-primary:     var(--cyn-color-neutral-900);
+  --cyn-text-secondary:   var(--cyn-color-neutral-600);
+  --cyn-text-tertiary:    var(--cyn-color-neutral-500);
+  --cyn-text-placeholder: var(--cyn-color-neutral-400);
+  --cyn-text-disabled:    var(--cyn-color-neutral-300);
+  --cyn-text-inverse:     var(--cyn-color-neutral-0);
+  --cyn-text-on-primary:  var(--cyn-color-neutral-0);
+  --cyn-text-link:        var(--cyn-color-primary-600);
+
+  --cyn-border-subtle:  var(--cyn-color-neutral-100);
+  --cyn-border-default: var(--cyn-color-neutral-200);
+  --cyn-border-strong:  var(--cyn-color-neutral-300);
+  --cyn-border-focus:   var(--cyn-color-primary-500);
+  --cyn-border-inverse: rgba(255, 255, 255, 0.10);
+
+  --cyn-action-primary-bg:        var(--cyn-color-primary-500);
+  --cyn-action-primary-bg-hover:  var(--cyn-color-primary-400);
+  --cyn-action-primary-bg-active: var(--cyn-color-primary-600);
+  --cyn-action-primary-fg:        var(--cyn-color-neutral-0);
+  --cyn-action-primary-border:    var(--cyn-color-primary-500);
+
+  --cyn-action-secondary-bg:       var(--cyn-color-secondary-500);
+  --cyn-action-secondary-bg-hover: var(--cyn-color-secondary-300);
+  --cyn-action-secondary-fg:       var(--cyn-color-neutral-0);
+
+  --cyn-action-ghost-bg:       transparent;
+  --cyn-action-ghost-bg-hover: var(--cyn-color-neutral-100);
+
+  --cyn-status-success-fg: var(--cyn-color-success-500);
+  --cyn-status-success-bg: var(--cyn-color-success-50);
+  --cyn-status-warning-fg: var(--cyn-color-warning-500);
+  --cyn-status-warning-bg: var(--cyn-color-warning-50);
+  --cyn-status-danger-fg:  var(--cyn-color-danger-500);
+  --cyn-status-danger-bg:  var(--cyn-color-danger-50);
+  --cyn-status-info-fg:    var(--cyn-color-info-500);
+  --cyn-status-info-bg:    var(--cyn-color-info-50);
+
+  /* ============ TYPOGRAPHY ROLES ============ */
+  --cyn-text-display-size:   var(--cyn-font-size-display);
+  --cyn-text-display-weight: var(--cyn-font-weight-bold);
+  --cyn-text-display-lh:     var(--cyn-line-height-tight);
+  --cyn-text-display-ls:     var(--cyn-tracking-tight);
+
+  --cyn-text-h1-size:   var(--cyn-font-size-h1);
+  --cyn-text-h1-weight: var(--cyn-font-weight-bold);
+  --cyn-text-h1-lh:     var(--cyn-line-height-tight);
+  --cyn-text-h1-ls:     var(--cyn-tracking-tight);
+
+  --cyn-text-h2-size:   var(--cyn-font-size-h2);
+  --cyn-text-h2-weight: var(--cyn-font-weight-semibold);
+  --cyn-text-h2-lh:     var(--cyn-line-height-tight);
+
+  --cyn-text-h3-size:   var(--cyn-font-size-h3);
+  --cyn-text-h3-weight: var(--cyn-font-weight-semibold);
+  --cyn-text-h3-lh:     var(--cyn-line-height-snug);
+
+  --cyn-text-h4-size:   var(--cyn-font-size-h4);
+  --cyn-text-h4-weight: var(--cyn-font-weight-semibold);
+  --cyn-text-h4-lh:     var(--cyn-line-height-snug);
+
+  --cyn-text-body-size:   var(--cyn-font-size-body);
+  --cyn-text-body-weight: var(--cyn-font-weight-regular);
+  --cyn-text-body-lh:     var(--cyn-line-height-normal);
+  --cyn-text-body-lg-size: var(--cyn-font-size-body-lg);
+
+  --cyn-text-sm-size:   var(--cyn-font-size-sm);
+  --cyn-text-sm-weight: var(--cyn-font-weight-regular);
+
+  --cyn-text-xs-size:   var(--cyn-font-size-xs);
+  --cyn-text-xs-weight: var(--cyn-font-weight-medium);
+  --cyn-text-xs-ls:     var(--cyn-tracking-wide);
+
+  /* ============ RADIUS ROLES ============ */
+  --cyn-radius-control: var(--cyn-radius-md);
+  --cyn-radius-card:    var(--cyn-radius-lg);
+  --cyn-radius-modal:   var(--cyn-radius-lg);
+  --cyn-radius-pill:    var(--cyn-radius-full);
+  --cyn-radius-badge:   var(--cyn-radius-sm);
+
+  /* ============ SHADOWS ============ */
+  --cyn-shadow-none: none;
+  --cyn-shadow-xs:   0 1px 2px rgba(21, 24, 30, 0.05);
+  --cyn-shadow-sm:   0 1px 3px rgba(21, 24, 30, 0.08), 0 1px 2px rgba(21, 24, 30, 0.04);
+  --cyn-shadow-md:   0 4px 8px -2px rgba(21, 24, 30, 0.10), 0 2px 4px -2px rgba(21, 24, 30, 0.06);
+  --cyn-shadow-lg:   0 12px 24px -4px rgba(21, 24, 30, 0.12), 0 4px 8px -4px rgba(21, 24, 30, 0.06);
+  --cyn-shadow-xl:   0 24px 48px -8px rgba(21, 24, 30, 0.16), 0 8px 16px -8px rgba(21, 24, 30, 0.08);
+  --cyn-shadow-focus: 0 0 0 3px rgba(79, 93, 255, 0.30);
+
+  /* ============ TRANSITIONS ============ */
+  --cyn-duration-instant: 0ms;
+  --cyn-duration-fast:    150ms;
+  --cyn-duration-base:    200ms;
+  --cyn-duration-slow:    250ms;
+
+  --cyn-ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --cyn-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  --cyn-transition-color: color var(--cyn-duration-fast) var(--cyn-ease-out),
+                          background-color var(--cyn-duration-fast) var(--cyn-ease-out),
+                          border-color var(--cyn-duration-fast) var(--cyn-ease-out);
+  --cyn-transition-transform: transform var(--cyn-duration-fast) var(--cyn-ease-out);
+  --cyn-transition-shadow:   box-shadow var(--cyn-duration-fast) var(--cyn-ease-out);
+
+  /* ============ Z-INDEX ============ */
+  --cyn-z-base:     0;
+  --cyn-z-raised:   10;
+  --cyn-z-dropdown: 100;
+  --cyn-z-sticky:   200;
+  --cyn-z-overlay:  300;
+  --cyn-z-modal:    400;
+  --cyn-z-popover:  500;
+  --cyn-z-toast:    600;
+  --cyn-z-tooltip:  700;
+
+  /* ============ BREAKPOINTS (documentation only) ============ */
+  --cyn-breakpoint-sm:  640px;
+  --cyn-breakpoint-md:  768px;
+  --cyn-breakpoint-lg:  1024px;
+  --cyn-breakpoint-xl:  1280px;
+  --cyn-breakpoint-2xl: 1536px;
+}

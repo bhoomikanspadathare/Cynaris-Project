@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "./styles/brand.css";
+@import "./foundations/tokens.css";
+@import "./theme/themes.css";
+
+html {
+  font-family: var(--cyn-font-sans);
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  margin: 0;
+  background: var(--cyn-surface-subtle);
+  color: var(--cyn-text-primary);
+  font-size: var(--cyn-text-body-size);
+  line-height: var(--cyn-text-body-lh);
+  transition: background-color var(--cyn-duration-base) var(--cyn-ease-out),
+              color var(--cyn-duration-base) var(--cyn-ease-out);
+}
+
+code, pre, kbd {
+  font-family: var(--cyn-font-mono);
+  font-size: 0.875em;
+}
+
+*:focus-visible {
+  outline: var(--cyn-border-emphasis) solid var(--cyn-border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes cyn-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes cyn-progress-indeterminate {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
+
+@keyframes cyn-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}
+
+/* Topbar: hide the search label and version below 640px */
+@media (max-width: 640px) {
+  .cyn-topbar-search-label,
+  .cyn-topbar-kbd,
+  .cyn-topbar-version {
+    display: none !important;
+  }
+}

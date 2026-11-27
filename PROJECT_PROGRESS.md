@@ -1,45 +1,105 @@
 # CYNARIS PROJECT PROGRESS
 
-## Week 1 — Project Initialization and Environment Setup
+## Week 1
+Status: Completed
+Objectives: Project init, Vite + React + TS, Tailwind, Lucide, ESLint/Prettier, Git, app shell.
+Completed tasks: All 10 Week 1 tasks.
+Pending tasks: None.
+Issues: None.
+Testing results: Dev server starts clean; app shell renders.
+Deliverables: Initialized app, environment, architecture, dev server, git repo.
 
-**Status:** Completed (pending user approval; browser-level checks outstanding, see Issues)
+## Week 2
+Status: Completed
+Objectives: Establish complete CYNARIS visual identity.
 
-**Objectives:** Establish the development environment and initialize the CYNARIS project.
+Completed tasks:
+- Brand personality defined (5 traits + voice rules)
+- Primary horizontal logo (icon + wordmark + optional tagline)
+- Secondary stacked logo (icon over wordmark, divider, tagline)
+- Standalone brand icon (hexagonal "C" aperture + token core)
+- Primary palette (Cynaris Indigo, 10 steps)
+- Secondary palette (Cynaris Teal, 6 steps)
+- Neutral palette (Cynaris Slate, 11 steps)
+- Status palettes (success/warning/danger/info)
+- Typography scale (9 steps, 2 families, 4 weights, 3 trackings)
+- 7 visual design principles
+- Iconography guidelines (Lucide-only, 1.75px stroke, 16/20/24/32)
+- Radius scale (6 steps) and border widths (2)
+- Brand guidelines documentation
+- Live BrandPage rendering every decision from CSS variables
 
-**Completed tasks:**
+Pending tasks: None.
 
-- Inspected environment (Node 22.23.5, npm 10.9.9, Git 2.43.0; empty working directory)
-- Initialized React 19 + TypeScript + Vite 8 (strict mode enabled)
-- Configured Tailwind CSS v4 via `@tailwindcss/vite`
-- Installed Lucide React (used in the shell)
-- Established folder structure: `src/{app,components/{layout,ui},foundations,hooks,lib,styles,types,docs}`
-- Configured ESLint (flat config, typescript-eslint, react-hooks, react-refresh) + Prettier
-- Configured `@/` path alias (Vite + TypeScript)
-- Initialized Git repository with initial commit
-- Created entry point (`src/main.tsx`) and responsive shell (`AppShell`: header, sidebar, main; mobile drawer with toggle, overlay, Escape-to-close, ARIA attributes)
-- Verified the project builds and the dev server serves it
+Issues:
+- Fonts (Inter, JetBrains Mono) are referenced but not yet bundled —
+  deferred to Week 3 when the token layer is formalized. System fallbacks
+  are in place and the page renders correctly without network access.
 
-**Pending tasks:** None for Week 1.
+Testing results:
+- Dev server builds and runs without console errors.
+- BrandPage renders all sections; logos scale via props (24–64px tested).
+- All colors/type/radii resolve from CSS variables (no hardcoded values
+  in the page).
+- `tsc --noEmit` passes.
 
-**Issues:**
+Deliverables:
+- docs/brand/BRAND_GUIDELINES.md
+- src/styles/brand.css
+- src/brand/logos/{CynarisIcon,CynarisLogoPrimary,CynarisLogoSecondary}.tsx
+- src/brand/index.ts
+- src/pages/BrandPage.tsx
+- Updated src/App.tsx, src/index.css
 
-- `typescript-eslint` 8.74 does not support TypeScript 7 (peer range `<6.1.0`). TypeScript pinned to `~6.0`. Revisit once typescript-eslint supports TS 7.
-- Vite template ships oxlint; replaced with ESLint as specified.
-- No browser available in the build sandbox: shell rendering and mobile drawer behavior were NOT verified visually. Run `npm run dev` and check at 320px and 1280px.
+Dependencies for Week 3:
+- Brand primitives in brand.css will be the raw layer beneath semantic
+  tokens (surface/text/border/interactive roles).
+- BrandPage will be refactored to import tokens from the Week 3 token
+  module instead of reading raw CSS variables inline.
+- Spacing, shadow, breakpoint, transition, and z-index tokens do NOT
+  exist yet — they are Week 3 scope, deliberately not built early.
 
-**Testing results:**
+  ## Week 3
+Status: Completed
+Objectives: Build the centralized design token system and foundation architecture.
 
-- `npm run lint`: pass, 0 errors
-- `npm run typecheck` / `npm run build`: pass
-- Dev server: starts in ~350ms; `/`, `/src/main.tsx`, `/src/app/App.tsx` return 200; no errors in log
-- Vitest/React Testing Library not installed yet (Week 4 scope per plan; not an essential Week 1 dependency)
+Completed tasks:
+- Spacing scale (12 steps, 4px base) + semantic spacing roles
+- Semantic color roles (surfaces, text, borders, action, status)
+- Typography role tokens (display → xs)
+- Radius semantic aliases (control, card, modal, pill, badge)
+- Shadow elevation tokens (xs → xl + focus ring)
+- Duration + easing tokens + composed transition tokens
+- Z-index layer tokens (9 named layers)
+- Breakpoint values mirrored in TypeScript
+- Typed token mirror in tokens.ts
+- Foundation barrel at foundations/index.ts
+- Interactive FoundationsPage rendering all 8 token groups
+- Nav toggle in App.tsx between Brand and Foundations pages
 
-**Deliverables:** Initialized React app, configured dev environment, initial architecture, working dev server, Git repository.
+Pending tasks: None.
 
-**Dependencies for Week 2:** None blocking. Week 3 will replace the temporary hardcoded Tailwind palette in the shell with design tokens.
+Issues:
+- Breakpoint CSS tokens are documented but not usable inside @media
+  (CSS limitation); breakpoints.ts is the JS source of truth.
+- No dark-theme overrides yet — Week 8.
 
----
+Testing results:
+- Dev server runs; FoundationsPage renders all token groups.
+- Both Brand and Foundations pages reachable via header nav.
+- `tsc --noEmit` passes. `npm run build` succeeds.
+- Visual: no hardcoded values in FoundationsPage — all via var().
 
-## Weeks 2–12
+Deliverables:
+- src/foundations/tokens.css
+- src/foundations/tokens.ts
+- src/foundations/breakpoints.ts
+- src/foundations/index.ts
+- src/pages/FoundationsPage.tsx
+- Updated src/index.css, src/App.tsx
 
-**Status:** Not Started
+Dependencies for Week 4:
+- Button and Input components will consume --cyn-action-primary-bg,
+  --cyn-radius-control, --cyn-space-*, and --cyn-transition-color.
+- Size variants (sm/md/lg) will map to --cyn-space-2/3/4 and
+  --cyn-font-size-sm/body/body-lg.

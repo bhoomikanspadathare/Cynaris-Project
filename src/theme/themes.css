@@ -1,0 +1,129 @@
+/* ============================================================
+   CYNARIS — Theme Layer (Week 8)
+   Overrides Week 3 semantic tokens per theme.
+   Components never reference these directly — they consume
+   --cyn-surface-*, --cyn-text-*, --cyn-border-*, etc.
+   ============================================================ */
+
+/* ---------------- LIGHT THEME ---------------- */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces */
+  --cyn-surface-default: #FFFFFF;
+  --cyn-surface-subtle:  #F7F8FA;
+  --cyn-surface-muted:   #EEF0F4;
+  --cyn-surface-raised:  #FFFFFF;
+  --cyn-surface-sunken:  #EEF0F4;
+  --cyn-surface-inverse: #15181E;
+
+  /* Text */
+  --cyn-text-primary:     #15181E;
+  --cyn-text-secondary:   #4F5665;
+  --cyn-text-tertiary:    #6E7686;
+  --cyn-text-placeholder: #9AA2B1;
+  --cyn-text-disabled:    #C3C9D4;
+  --cyn-text-inverse:     #FFFFFF;
+  --cyn-text-on-primary:  #FFFFFF;
+  --cyn-text-link:        #3A46E0;
+
+  /* Borders */
+  --cyn-border-subtle:  #EEF0F4;
+  --cyn-border-default: #DDE1E8;
+  --cyn-border-strong:  #C3C9D4;
+  --cyn-border-focus:   #4F5DFF;
+  --cyn-border-inverse: rgba(255, 255, 255, 0.10);
+
+  /* Action */
+  --cyn-action-primary-bg:        #4F5DFF;
+  --cyn-action-primary-bg-hover:  #6E7BFF;
+  --cyn-action-primary-bg-active: #3A46E0;
+  --cyn-action-primary-fg:        #FFFFFF;
+  --cyn-action-primary-border:    #4F5DFF;
+
+  --cyn-action-secondary-bg:       #14B89A;
+  --cyn-action-secondary-bg-hover: #5FDCC2;
+  --cyn-action-secondary-fg:       #FFFFFF;
+
+  --cyn-action-ghost-bg:       transparent;
+  --cyn-action-ghost-bg-hover: #EEF0F4;
+
+  /* Status */
+  --cyn-status-success-fg: #1FA97A;
+  --cyn-status-success-bg: #E7F7F0;
+  --cyn-status-warning-fg: #D99A0B;
+  --cyn-status-warning-bg: #FCF4E0;
+  --cyn-status-danger-fg:  #D64545;
+  --cyn-status-danger-bg:  #FBEAEA;
+  --cyn-status-info-fg:    #3A7BD5;
+  --cyn-status-info-bg:    #E9F1FC;
+
+  /* Shadows (light) */
+  --cyn-shadow-xs:   0 1px 2px rgba(21, 24, 30, 0.05);
+  --cyn-shadow-sm:   0 1px 3px rgba(21, 24, 30, 0.08), 0 1px 2px rgba(21, 24, 30, 0.04);
+  --cyn-shadow-md:   0 4px 8px -2px rgba(21, 24, 30, 0.10), 0 2px 4px -2px rgba(21, 24, 30, 0.06);
+  --cyn-shadow-lg:   0 12px 24px -4px rgba(21, 24, 30, 0.12), 0 4px 8px -4px rgba(21, 24, 30, 0.06);
+  --cyn-shadow-xl:   0 24px 48px -8px rgba(21, 24, 30, 0.16), 0 8px 16px -8px rgba(21, 24, 30, 0.08);
+}
+
+/* ---------------- DARK THEME ---------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces — deep, slightly warm-neutral, never pure black */
+  --cyn-surface-default: #15181E;
+  --cyn-surface-subtle:  #0E1015;
+  --cyn-surface-muted:   #1F232C;
+  --cyn-surface-raised:  #1F232C;
+  --cyn-surface-sunken:  #0A0C10;
+  --cyn-surface-inverse: #F7F8FA;
+
+  /* Text */
+  --cyn-text-primary:     #F2F4F8;
+  --cyn-text-secondary:   #B4BAC6;
+  --cyn-text-tertiary:    #8B93A2;
+  --cyn-text-placeholder: #6E7686;
+  --cyn-text-disabled:    #4F5665;
+  --cyn-text-inverse:     #15181E;
+  --cyn-text-on-primary:  #FFFFFF;
+  --cyn-text-link:        #959FFF;
+
+  /* Borders — translucent white reads better than gray in dark */
+  --cyn-border-subtle:  rgba(255, 255, 255, 0.06);
+  --cyn-border-default: rgba(255, 255, 255, 0.10);
+  --cyn-border-strong:  rgba(255, 255, 255, 0.18);
+  --cyn-border-focus:   #6E7BFF;
+  --cyn-border-inverse: rgba(0, 0, 0, 0.10);
+
+  /* Action — lifted one step so indigo has enough presence on dark */
+  --cyn-action-primary-bg:        #6E7BFF;
+  --cyn-action-primary-bg-hover:  #8B95FF;
+  --cyn-action-primary-bg-active: #4F5DFF;
+  --cyn-action-primary-fg:        #FFFFFF;
+  --cyn-action-primary-border:    #6E7BFF;
+
+  --cyn-action-secondary-bg:       #5FDCC2;
+  --cyn-action-secondary-bg-hover: #14B89A;
+  --cyn-action-secondary-fg:       #06453A;
+
+  --cyn-action-ghost-bg:       transparent;
+  --cyn-action-ghost-bg-hover: rgba(255, 255, 255, 0.06);
+
+  /* Status — brighter foregrounds, darker backgrounds */
+  --cyn-status-success-fg: #5FDCA5;
+  --cyn-status-success-bg: rgba(31, 169, 122, 0.15);
+  --cyn-status-warning-fg: #F2C14E;
+  --cyn-status-warning-bg: rgba(217, 154, 11, 0.15);
+  --cyn-status-danger-fg:  #F08282;
+  --cyn-status-danger-bg:  rgba(214, 69, 69, 0.15);
+  --cyn-status-info-fg:    #7CB3F0;
+  --cyn-status-info-bg:    rgba(58, 123, 213, 0.15);
+
+  /* Shadows — deeper, less visible against dark surfaces */
+  --cyn-shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.30);
+  --cyn-shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.40), 0 1px 2px rgba(0, 0, 0, 0.20);
+  --cyn-shadow-md:   0 4px 8px -2px rgba(0, 0, 0, 0.50), 0 2px 4px -2px rgba(0, 0, 0, 0.30);
+  --cyn-shadow-lg:   0 12px 24px -4px rgba(0, 0, 0, 0.55), 0 4px 8px -4px rgba(0, 0, 0, 0.35);
+  --cyn-shadow-xl:   0 24px 48px -8px rgba(0, 0, 0, 0.65), 0 8px 16px -8px rgba(0, 0, 0, 0.45);
+}
